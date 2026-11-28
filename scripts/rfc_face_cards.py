@@ -20,6 +20,10 @@ PAGE_TITLE = "Models Reactor"
 RATING_CHOICES = [("Not rated", 0), ("★", 1), ("★★", 2), ("★★★", 3), ("★★★★", 4), ("★★★★★", 5)]
 PREVIEW_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".preview.png", ".preview.jpg", ".preview.jpeg", ".preview.webp")
 LOG = "[ReActor Face Cards]"
+# files that travel with a face model when it is renamed
+COMPANION_EXTS = (".json", ".txt", ".description.txt", ".png", ".jpg", ".jpeg", ".webp",
+                  ".preview.png", ".preview.jpg", ".preview.jpeg", ".preview.webp")
+BAD_CHARS = "<>:\"/\\|?*"
 
 
 # ---------------------------------------------------------------- ReActor access
@@ -178,6 +182,40 @@ def patch_save_face_model():
     sw.save_face_model = save_face_model
 
 
+def rename_face_model(filename: str, new_name: str) -> str:
+    """Rename `face.safetensors` and its companion files (previews, metadata) inside the same folder."""
+    new_name = (new_name or "").strip()
+    if new_name.lower().endswith(".safetensors"):
+        new_name = new_name[: -len(".safetensors")].strip()
+    if not new_name or any(c in BAD_CHARS for c in new_name) or new_name.strip(". ") != new_name:
+        return f"Invalid name. Do not use {html.escape(BAD_CHARS)} or leading/trailing dots and spaces."
+    folder, old_file = os.path.split(filename)
+    old = os.path.splitext(old_file)[0]
+    if new_name == old:
+        return "That is the same name."
+    if os.path.exists(os.path.join(folder, new_name + ".safetensors")):
+        return f"“{html.escape(new_name)}” already exists in that folder."
+    moves = [(filename, os.path.join(folder, new_name + ".safetensors"))]
+    for ext in COMPANION_EXTS:
+        src = os.path.join(folder, old + ext)
+        if os.path.isfile(src):
+            moves.append((src, os.path.join(folder, new_name + ext)))
+    done = []
+    try:
+        for src, dst in moves:
+            os.rename(src, dst)
+            done.append((src, dst))
+    except OSError as e:  # undo, so the face model is never left half renamed
+        for src, dst in reversed(done):
+            try:
+                os.rename(dst, src)
+            except OSError:
+                pass
+        return f"Could not rename: {html.escape(str(e))}"
+    print(f"{LOG} renamed {old} -> {new_name} ({len(done)} files)")
+    return f"Renamed to “{html.escape(new_name)}”."
+
+
 # ---------------------------------------------------------------- Extra Networks page
 
 class FaceModelMetadataEditor(ui_extra_networks_user_metadata.UserMetadataEditor):
@@ -189,11 +227,31 @@ class FaceModelMetadataEditor(ui_extra_networks_user_metadata.UserMetadataEditor
         self.create_default_editor_elems()
         self.edit_notes = gr.TextArea(label="Notes", lines=3, max_lines=8)
         self.edit_rating = gr.Radio(choices=RATING_CHOICES, value=0, label="Rating", interactive=True)
+        # rename the face model (with its preview and metadata); then the editor closes and the tab refreshes
+        with gr.Row(equal_height=True):
+            self.edit_new_name = gr.Textbox(label="New name", placeholder="without .safetensors; stays in its folder", scale=4)
+            self.button_rename = gr.Button("Rename", scale=1)
+        self.rename_status = gr.HTML()
         self.create_default_buttons()
 
         viewed = [self.edit_name, self.edit_description, self.html_filedata, self.html_preview, self.edit_notes, self.edit_rating]
         self.button_edit.click(fn=self.put_values_into_components, inputs=[self.edit_name_input], outputs=viewed).then(fn=lambda: gr.update(visible=True), inputs=[], outputs=[self.box])
         self.setup_save_handler(self.button_save, self.save_face, [self.edit_description, self.edit_notes, self.edit_rating])
+
+        refresh_js = (
+            "function(msg){ if (msg && msg.startsWith('Renamed')) { closePopup(); "
+            f"extraNetworksControlRefreshOnClick(null, {json.dumps(self.tabname)}, {json.dumps(self.page.extra_networks_tabname)}); }} return []; }}"
+        )
+        self.button_rename.click(fn=self.rename, inputs=[self.edit_name_input, self.edit_new_name], outputs=[self.rename_status]).then(
+            fn=None, _js=refresh_js, inputs=[self.rename_status]
+        )
+        self.button_edit.click(fn=lambda: ("", ""), outputs=[self.edit_new_name, self.rename_status])
+
+    def rename(self, name, new_name):
+        filename = self.page.items.get(name, {}).get("filename")
+        if not filename or not os.path.isfile(filename):
+            return "Face model file not found; refresh the tab."
+        return rename_face_model(filename, new_name)
 
     def put_values_into_components(self, name):
         meta = self.get_user_metadata(name)

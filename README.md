@@ -9,6 +9,7 @@ If you keep a lot of face models (and maybe blend them so they don't look like r
 - **Models Reactor tab** next to Checkpoints / Lora. It only shows up when ReActor is installed.
 - **Click a card** to select that face model in the ReActor panel of the same tab (txt2img or img2img). The source switches to "Face Model" and ReActor is enabled (this can be turned off in Settings). Your prompt is not touched.
 - **Everything the checkpoint cards have:** folder tree, search, sorting, and the card editor with description, notes, star rating and **Replace preview** (use the image selected in the gallery).
+- **Rename from the card editor:** the face model, its preview and its notes are renamed together, inside the same folder.
 - **Previews made for you:** a face model stores no image. Press 🖼️ in the tab's toolbar and every face model without a preview gets one: the face is swapped onto a base portrait (with CodeFormer) and saved as `name.preview.png` next to the model.
 - **New face models get their preview right away** when you build them in ReActor › Tools (Single or Blend).
 - **Subfolders** inside `models/reactor/faces` are listed too.
@@ -30,6 +31,10 @@ It needs [ReActor](https://github.com/Gourieff/sd-webui-reactor-sfw) installed, 
 3. Click a card: ReActor now uses that face.
 
 Your own pictures always win over the generated ones: put a `name.png` / `.jpg` / `.webp` next to `name.safetensors`, or use **Replace preview** in the card editor.
+
+## Renaming
+
+Open the card editor (the tools icon on the card), type the new name and press **Rename**. If ReActor's dropdown still shows the old name, pick the face again from the cards.
 
 ## Settings
 
