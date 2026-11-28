@@ -1,0 +1,8 @@
+/* ReActor Face Cards */
+.rfc-hidden { display: none !important; }
+
+.card.rfc-picked { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+
+.rfc-previews-btn { cursor: pointer; font-size: 1.1em; padding: 0 4px; user-select: none; }
+.rfc-previews-btn.rfc-busy { cursor: progress; animation: rfc-pulse 0.9s ease-in-out infinite; }
+@keyframes rfc-pulse { 50% { opacity: 0.3; } }
