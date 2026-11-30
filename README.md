@@ -4,6 +4,8 @@ Browse your [ReActor](https://github.com/Gourieff/sd-webui-reactor-sfw) face mod
 
 If you keep a lot of face models (and maybe blend them so they don't look like real people), the "Choose Face Model" dropdown quickly turns into a list of names you no longer recognise. This extension adds a **Models Reactor** tab to Extra Networks with a picture of every face.
 
+![Models Reactor tab](assets/screenshot_tab.png)
+
 ## Features
 
 - **Models Reactor tab** next to Checkpoints / Lora. It only shows up when ReActor is installed.
@@ -22,7 +24,7 @@ ReActor itself is **not modified**. The extension hooks into ReActor's panel fro
 2. Paste the URL of this repository and press **Install**.
 3. Restart the WebUI.
 
-It needs [ReActor](https://github.com/Gourieff/sd-webui-reactor-sfw) installed, with its `inswapper_128.onnx` model. It was written for Stable Diffusion WebUI Forge and AUTOMATIC1111 (Gradio 4).
+It needs [ReActor](https://github.com/Gourieff/sd-webui-reactor-sfw) installed, with its `inswapper_128.onnx` model. Tested with ReActor 0.7.1-b3 on a Forge Classic based WebUI (Gradio 4). Not tested on AUTOMATIC1111 yet.
 
 ## Usage
 
@@ -35,6 +37,8 @@ Your own pictures always win over the generated ones: put a `name.png` / `.jpg` 
 ## Renaming
 
 Open the card editor (the tools icon on the card), type the new name and press **Rename**. If ReActor's dropdown still shows the old name, pick the face again from the cards.
+
+![Card editor](assets/screenshot_editor.png)
 
 ## Settings
 
@@ -49,6 +53,7 @@ Open the card editor (the tools icon on the card), type the new name and press *
 ## Notes
 
 - **Subfolders and ReActor's 🔄 button:** stock ReActor only lists the top level of `faces/`. A face picked from a subfolder works, but if you press ReActor's own refresh button it drops out of the dropdown until you pick it again from the cards.
+- **No face models yet?** With an empty `faces/` folder the tab shows "Nothing here" and has no refresh button (that is how every Extra Networks tab behaves). After building your first face model, press **Reload UI** at the bottom of the page.
 - Previews show the face only. Hair, body and clothes always come from the base portrait, which is exactly what a face model changes.
 - The bundled base portrait is an AI-generated image of a person who does not exist.
 
