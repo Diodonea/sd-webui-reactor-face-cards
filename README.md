@@ -59,7 +59,7 @@ Open the card editor (the tools icon on the card), type the new name and press *
 
 ## Credits
 
-Created by **Diodonea**: the idea, the design and every decision about how it should work.
+Created by [**Diodonea**](https://github.com/Diodonea): the idea, the design and every decision about how it should work.
 
 The code was written together with [Claude](https://claude.com/claude-code) (Anthropic), and the commits say so openly through their `Co-Authored-By` line.
 
