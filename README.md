@@ -57,6 +57,14 @@ Open the card editor (the tools icon on the card), type the new name and press *
 - Previews show the face only. Hair, body and clothes always come from the base portrait, which is exactly what a face model changes.
 - The bundled base portrait is an AI-generated image of a person who does not exist.
 
+## Credits
+
+Created by **Diodonea**: the idea, the design and every decision about how it should work.
+
+The code was written together with [Claude](https://claude.com/claude-code) (Anthropic), and the commits say so openly through their `Co-Authored-By` line.
+
+Face swapping is done by [ReActor](https://github.com/Gourieff/sd-webui-reactor-sfw), which this extension builds on.
+
 ## License
 
 [AGPL-3.0](LICENSE), the same license as ReActor, whose code this extension uses to make the previews.

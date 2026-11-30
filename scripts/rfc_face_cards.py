@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Diodonea. Licensed under AGPL-3.0 (see LICENSE).
 """ReActor Face Cards: browse ReActor face models as cards, like checkpoints.
 
 Adds a "Models Reactor" tab to Extra Networks (next to Checkpoints / Lora) when the ReActor extension is installed.
