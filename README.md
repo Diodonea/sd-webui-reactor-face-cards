@@ -59,7 +59,7 @@ Open the card editor (the tools icon on the card), type the new name and press *
 
 ## Credits
 
-Created by [**Diodonea**](https://github.com/Diodonea): the idea, the design and every decision about how it should work. Written together with Claude (Anthropic).
+Created by [**Diodonea**](https://github.com/Diodonea): the idea, the design and every decision about how it should work. Built with the support of Claude (Anthropic).
 
 Face swapping is done by [ReActor](https://github.com/Gourieff/sd-webui-reactor-sfw), which this extension builds on.
 
